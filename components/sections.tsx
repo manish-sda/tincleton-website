@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
+import { serviceCards } from "@/content/home";
 import type { Step } from "@/content/types";
 import type { ImageKey } from "@/lib/images";
-import { Icon } from "./icons";
+import { Icon, type IconName } from "./icons";
 import { Parallax } from "./parallax";
-import { Accent, Button, PhoneButton, Picture } from "./ui";
+import { Accent, Button, PhoneButton, Picture, SmartLink } from "./ui";
 
 const tints = ["bg-sun", "bg-[#fbd9a6]", "bg-[#ffeed4]", "bg-[#fffaf2]"];
 
@@ -16,8 +17,8 @@ export function Steps({ eyebrow, title, steps, cta = false }: { eyebrow: string;
         {steps.map((s, i) => (
           <li key={s.title} className="relative">
             <span className="absolute right-4 top-3 font-heading text-[13px] font-semibold text-ink">0{i + 1}</span>
-            <div className={`notch relative min-h-[176px] p-[25px] pt-10 lg:min-h-[200px] ${tints[i % tints.length]}`}>
-              <h3 className="text-[17px] lg:text-xl">{s.title}</h3>
+            <div className={`notch relative h-full min-h-[176px] p-[25px] pb-14 pt-10 lg:min-h-[200px] ${tints[i % tints.length]}`}>
+              <h3 className="pr-12 text-[17px] lg:text-xl">{s.title}</h3>
               <p className="mt-3 text-sm leading-[1.6]">{s.text}</p>
               <Icon name="spark" className="absolute bottom-6 right-6 size-5 opacity-15" />
             </div>
@@ -48,6 +49,74 @@ export function PhotoBanner({ name, children, cardClass }: { name: ImageKey; chi
         <div className={`relative isolate w-full ${cardClass}`}>
           <Accent />
           <div className="notch h-full bg-white p-5 lg:p-[30px]">{children}</div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function ServiceGrid() {
+  return (
+    <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:mt-[60px] lg:grid-cols-3 lg:gap-x-[30px]">
+      {serviceCards.map((s) => (
+        <li key={s.title}>
+          <SmartLink href={s.href} className="group relative isolate block">
+            <span aria-hidden className="absolute right-2.5 top-2.5 -z-10 size-20 origin-bottom-left scale-50 rounded-xl bg-sun opacity-0 transition-[opacity,transform] duration-[600ms] group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100">
+              <Icon name="arrowUpRight" className="absolute right-[15px] top-[17px] size-3.5 -translate-x-1.5 translate-y-1.5 text-ink transition-transform delay-100 duration-[600ms] group-hover:translate-x-0 group-hover:translate-y-0" />
+            </span>
+            <div className="notch relative aspect-square">
+              <Picture name={s.image} sizes="(min-width: 1024px) 1300px, (min-width: 640px) 1000px, 1100px" className="transition-transform duration-[1200ms] group-hover:scale-105" />
+              <div className="absolute bottom-0 left-0 right-[21px] flex min-h-[63px] items-center gap-2 bg-white py-[17px] pl-[15px] pr-[78px] [clip-path:polygon(0_0,calc(100%-70px)_0,calc(100%-66px)_3px,calc(100%-48px)_calc(100%-26px),calc(100%-42px)_calc(100%-21px),100%_100%,0_100%)]">
+                <Icon name="spark" className="size-[22px] text-ink" />
+                <h3 className="text-[15px] leading-normal">{s.title}</h3>
+              </div>
+            </div>
+          </SmartLink>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const trustIcons: IconName[] = ["gear", "house", "cycle", "plugs"];
+
+export function TrustRow({ items }: { items: Step[] }) {
+  return (
+    <ul className="wrap relative grid lg:h-[150px] lg:grid-cols-4">
+      {items.map((t, i) => (
+        <li key={t.title} className="flex flex-col items-center gap-3 border-line py-7 not-first:max-lg:border-t lg:not-first:border-l text-center lg:flex-row lg:items-start lg:justify-center lg:gap-6 lg:py-0 lg:pt-[42px] lg:text-left">
+          <Icon name={trustIcons[i]} className="size-[45px] text-ink" />
+          <div className="lg:w-[170px]"><p className="font-heading text-lg font-semibold leading-[1.4] text-ink">{t.title}</p><p className="text-xs leading-[1.9] text-ink">{t.text}</p></div>
+        </li>
+      ))}
+      <li aria-hidden className="absolute inset-y-0 left-1/2 hidden w-px overflow-hidden lg:block"><span className="travel block h-1/4 w-px bg-gradient-to-b from-transparent via-[#e2574c] to-sun" /></li>
+    </ul>
+  );
+}
+
+export function ClosingCta({ heading, text, href, label }: { heading: ReactNode; text: string; href: string; label: string }) {
+  return (
+    <section className="section-gap -mb-16 grid min-h-[480px] place-items-center bg-cream px-5 py-20 text-center lg:-mb-[126px] lg:min-h-[640px]">
+      <div className="flex max-w-[900px] flex-col items-center">
+        <Icon name="spark" className="size-9 text-sun" />
+        <h2 className="mt-6 text-[30px] uppercase leading-[1.2] lg:text-[50px]">{heading}</h2>
+        <p className="mb-10 mt-6 font-heading text-base font-semibold text-ink lg:text-xl lg:leading-[1.5]">{text}</p>
+        <div className="rounded shadow-[0_0_70px_35px_rgb(240_110_60/0.45)]"><Button href={href}>{label}</Button></div>
+      </div>
+    </section>
+  );
+}
+
+/** Photo with the page title on a white tab, used by services and articles. */
+export function PageHero({ eyebrow, title, children }: { eyebrow: string; title: string; children: ReactNode }) {
+  return (
+    <section className="wrap relative isolate">
+      <div className="notch relative h-[320px] bg-sand lg:h-[400px]">{children}</div>
+      <div className="relative isolate -mt-[100px] w-fit max-w-[calc(100%-28px)] lg:-mt-[118px] lg:max-w-[720px]">
+        <Accent className="-right-7 top-0" />
+        <div className="notch bg-white pb-5 pl-5 pr-20 pt-7 lg:pl-[30px]">
+          <p className="eyebrow text-ink">{eyebrow}</p>
+          <h1 className="mt-2 text-2xl font-normal uppercase leading-[1.2] tracking-[-1px] lg:text-[30px]">{title}</h1>
         </div>
       </div>
     </section>

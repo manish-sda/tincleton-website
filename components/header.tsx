@@ -77,12 +77,13 @@ export function Header() {
           <ul className="flex gap-3 font-heading text-sm font-semibold text-ink">
             {nav.map((item) => {
               const open = menu === item.label;
+              const active = pathname.startsWith(item.href);
               return (
                 <li key={item.href} className={item.mega ? "" : "relative"} onMouseEnter={() => schedule(item.label, OPEN_DELAY)}>
                   <span className="flex h-[100px] items-center">
-                    <Link href={item.href} className="relative py-2 pl-3">
+                    <Link href={item.href} aria-current={active ? "page" : undefined} className="relative py-2 pl-3">
                       {item.label}
-                      <span aria-hidden className={`absolute bottom-0.5 left-3 right-0 h-0.5 origin-left bg-sun transition-transform duration-500 ${open ? "scale-x-100" : "scale-x-0"}`} />
+                      <span aria-hidden className={`absolute bottom-0.5 left-3 right-0 h-0.5 origin-left bg-sun transition-transform duration-500 ${open || active ? "scale-x-100" : "scale-x-0"}`} />
                     </Link>
                     <button type="button" aria-expanded={open} aria-label={`${open ? "Close" : "Open"} ${item.label} menu`} onClick={() => schedule(open ? null : item.label, 0)} className="grid size-7 place-items-center">
                       <Icon name="arrowDown" className={`size-2.5 transition-transform duration-500 ${open ? "rotate-180" : ""}`} />

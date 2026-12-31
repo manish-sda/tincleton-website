@@ -13,6 +13,11 @@ const items = (name: string, title: string) =>
     of: [defineArrayMember({ type: "object", fields: [string("title", "Title"), text("text", "Text", 2)] })],
   });
 
+const heading = defineField({ name: "heading", title: "Heading", type: "string", description: "Put *asterisks* around the words that should be orange.", validation: (r) => r.required() });
+
+const seoTitle = defineField({ name: "seoTitle", title: "Google title", type: "string", validation: (r) => [r.required(), r.max(60).warning("Google usually cuts titles at about 60 characters")], group: "seo" });
+const seoDescription = defineField({ name: "seoDescription", title: "Google description", type: "text", rows: 3, validation: (r) => [r.required(), r.max(160).warning("Google usually cuts descriptions at about 160 characters")], group: "seo" });
+
 const service = defineType({
   name: "service",
   title: "Service page",
@@ -21,20 +26,45 @@ const service = defineType({
   fields: [
     { ...string("title", "Page heading (H1)"), group: "content" },
     defineField({ name: "slug", title: "URL", type: "slug", options: { source: "title" }, validation: (r) => r.required(), description: "Changing this after launch needs a redirect.", group: "content" }),
-    defineField({ name: "seoTitle", title: "Google title", type: "string", validation: (r) => [r.required(), r.max(60).warning("Google usually cuts titles at about 60 characters")], group: "seo" }),
-    defineField({ name: "seoDescription", title: "Google description", type: "text", rows: 3, validation: (r) => [r.required(), r.max(160).warning("Google usually cuts descriptions at about 160 characters")], group: "seo" }),
+    seoTitle,
+    seoDescription,
     { ...string("eyebrow", "Small text above heading"), group: "content" },
     { ...text("lead", "Opening line", 2), group: "content" },
     { ...text("intro", "Introduction", 5), group: "content" },
     { ...items("benefits", "Benefits (4)"), group: "content" },
     defineField({
       name: "pitch", title: "Highlight section", type: "object", group: "content", validation: (r) => r.required(),
-      fields: [string("before", "Heading start"), string("highlight", "Heading, orange words"), string("after", "Heading end"), text("text", "Text"), string("badgeTitle", "Award title", false), string("badgeText", "Award detail", false)],
+      fields: [heading, string("subheading", "Second line", false), text("text", "Text"), string("badgeTitle", "Award title", false), string("badgeText", "Award detail", false)],
     }),
     defineField({ name: "standards", title: "Orange panel", type: "object", group: "content", validation: (r) => r.required(), fields: [string("eyebrow", "Small text"), string("title", "Heading"), text("text", "Text", 5)] }),
     { ...items("steps", "How it works (4)"), group: "content" },
+    defineField({ name: "closing", title: "Closing banner", type: "object", group: "content", validation: (r) => r.required(), fields: [heading, text("text", "Text")] }),
   ],
   preview: { select: { title: "title", subtitle: "slug.current" } },
+});
+
+const post = defineType({
+  name: "post",
+  title: "Blog article",
+  type: "document",
+  groups: [{ name: "content", title: "Content", default: true }, { name: "seo", title: "SEO" }],
+  initialValue: () => ({ published: new Date().toISOString().slice(0, 10) }),
+  fields: [
+    { ...string("title", "Title"), group: "content" },
+    defineField({ name: "slug", title: "URL", type: "slug", options: { source: "title" }, validation: (r) => r.required(), description: "Changing this after publishing needs a redirect.", group: "content" }),
+    defineField({ name: "published", title: "Publish date", type: "date", validation: (r) => r.required(), group: "content" }),
+    defineField({ name: "updated", title: "Last updated", type: "date", description: "Set this when you make a real change to an old article.", group: "content" }),
+    defineField({ name: "photo", title: "Main photo", type: "image", options: { hotspot: true }, validation: (r) => r.required(), fields: [string("alt", "Describe the photo")], group: "content" }),
+    { ...text("excerpt", "Short summary for the blog page", 2), group: "content" },
+    defineField({
+      name: "content", title: "Article", type: "array", group: "content", validation: (r) => r.required(),
+      of: [defineArrayMember({ type: "block", styles: [{ title: "Text", value: "normal" }, { title: "Heading", value: "h2" }, { title: "Subheading", value: "h3" }] })],
+    }),
+    seoTitle,
+    seoDescription,
+  ],
+  orderings: [{ title: "Newest first", name: "newest", by: [{ field: "published", direction: "desc" }] }],
+  preview: { select: { title: "title", subtitle: "published", media: "photo" } },
 });
 
 const faq = defineType({
@@ -65,4 +95,4 @@ const review = defineType({
   preview: { select: { title: "name", subtitle: "quote" } },
 });
 
-export const schemaTypes = [service, faq, review];
+export const schemaTypes = [service, post, faq, review];

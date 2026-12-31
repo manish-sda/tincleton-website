@@ -44,6 +44,18 @@ export const serviceSchema = (s: { title: string; seoDescription: string; slug: 
   provider: { "@id": abs("/#business") },
 });
 
+export const articleSchema = (p: { title: string; seoDescription: string; slug: string; published: string; updated?: string }) => ({
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: p.title,
+  description: p.seoDescription,
+  url: abs(`/${p.slug}/`),
+  datePublished: p.published,
+  dateModified: p.updated ?? p.published,
+  author: { "@type": "Organization", name: site.name, url: abs("/") },
+  publisher: { "@id": abs("/#business"), "@type": "Organization", name: site.name },
+});
+
 export const breadcrumbSchema = (items: { name: string; path: string }[]) => ({
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",

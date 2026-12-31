@@ -22,7 +22,7 @@ export const site = {
   ],
 } as const;
 
-/** False until launch: hides the site from Google and allows sample content. */
+/** False until launch: hides the site from Google. */
 export const isLive = process.env.NEXT_PUBLIC_SITE_LIVE === "true";
 
 export type NavChild = { label: string; href: string; text?: string; image?: ImageKey };
@@ -54,22 +54,3 @@ export const nav: NavLink[] = [
   },
   { label: "Contact", href: "/contact/", children: [{ label: "Request a Quote", href: "/book-online/" }] },
 ];
-
-/** Pages that exist on WordPress but are not rebuilt yet. Delete a line when its page is built. */
-export const pendingPages: Record<string, string> = {
-  services: "Services",
-  "services/solar-system-inspection-investigation-service": "Solar System Inspection & Investigation Service",
-  "services/solar-system-maintenance": "Solar System Maintenance",
-  "services/solar-system-performance-asset-management": "Solar System Performance & Asset Management",
-  "services/solar-system-repair": "Solar System Repair",
-  "services/battery-installation": "Battery Installation",
-  "services/electric-vehicle-charging": "Electric Vehicle Charging",
-  about: "About Tincleton Solar",
-  "about/terms-conditions": "Terms & Conditions",
-  "about/privacy-policy": "Privacy Policy",
-  testimonials: "Testimonials",
-  faq: "FAQ",
-  blog: "Blog",
-  contact: "Contact",
-  "book-online": "Book Online",
-};

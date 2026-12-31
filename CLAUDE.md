@@ -4,7 +4,7 @@ Next.js (App Router), Tailwind CSS 4, Sanity. Hosted on Vercel. The site replace
 Next.js may be newer than your training data: check `node_modules/next/dist/docs` before using an API.
 
 ## Where things are
-- `lib/site.ts`: business name, phone, address, menu, and `pendingPages` (WordPress pages not rebuilt yet)
+- `lib/site.ts`: business name, phone, address, social links and menu
 - `content/`: built-in copy. A Sanity document with the same slug overrides it
 - `lib/sanity.ts`: every content query. `sanity/schemas/`: the editor's fields
 - `components/sections.tsx`, `components/ui.tsx`: reuse these before writing new markup
@@ -12,10 +12,11 @@ Next.js may be newer than your training data: check `node_modules/next/dist/docs
 - `content/images.json`: every photo, with its size and alt text
 - `app/globals.css`: colours, `notch` card shape, `wrap`, `section-gap`, `eyebrow`, `title`
 
-## Adding a service page
-1. Add the copy to `content/services.ts` (or publish it in Sanity) and its photos to `photos` in `app/(site)/services/[slug]/page.tsx`.
-2. Remove its line from `pendingPages`. The sitemap updates by itself.
-3. Run `npm run typecheck && npm run build`, then check the page at 375px and 1440px wide.
+## Adding pages
+- Service page: add an entry with its `photos` to `content/services.ts`, or publish one in Sanity. Add it to the menu in `lib/site.ts` and the cards in `content/home.ts`.
+- Article: publish in Sanity, or add to `content/posts.ts`. Articles live at the root, e.g. `/how-do-solar-panels-work-a-simple-guide/`.
+- Any other page: create `app/(site)/<path>/page.tsx` and add it to `app/sitemap.ts`.
+- Then run `npm run typecheck && npm run build`, and check the page at 375px and 1440px wide.
 
 ## Motion
 Slow and calm: 450ms or longer with the shared `ease-soft` curve (already the Tailwind default here). Everything must respect `prefers-reduced-motion`.
@@ -29,10 +30,11 @@ Slow and calm: 450ms or longer with the shared `ease-soft` curve (already the Ta
 - British English.
 
 ## Content rules
+- Articles must be original. Link to the source for every figure. Never copy text from other sites.
 - Never invent reviews, ratings, awards, certifications, prices or statistics. Ask for the source.
-- Reviews come only from Sanity and must be genuine. No page shows them yet; the Testimonials page will.
+- Reviews come only from Sanity and must be genuine. The Testimonials page shows a short notice, and stays out of Google, until there is at least one.
 - Sanity's free dataset is public: never store enquiries or personal data in it.
 
 ## Launch switch
-`NEXT_PUBLIC_SITE_LIVE=true` lets Google index the site and removes the stand-in pages.
-Do not set it until `pendingPages` is empty and `npm run images:pull` has been run, because WordPress still serves the photos until then.
+`NEXT_PUBLIC_SITE_LIVE=true` lets Google index the site.
+Do not set it until `npm run images:pull` has been run, because WordPress still serves the photos until then.

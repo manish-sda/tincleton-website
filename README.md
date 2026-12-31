@@ -15,7 +15,6 @@ Open http://localhost:3000. The content editor is at `/studio/` once a Sanity pr
 See `.env.example`. On Vercel, add them under Settings > Environment Variables. Never commit real keys.
 
 ## Before launch
-1. Rebuild every page listed in `pendingPages` in `lib/site.ts`.
-2. Run `npm run images:pull` and commit the result, so photos no longer depend on WordPress.
-3. Connect Sanity and Resend, and send a test enquiry.
-4. Set `NEXT_PUBLIC_SITE_LIVE=true`, redeploy, then move the domain.
+1. Run `npm run images:pull` and commit the result, so photos no longer depend on WordPress.
+2. Connect Sanity and Resend, and send a test enquiry.
+3. Set `NEXT_PUBLIC_SITE_LIVE=true`, redeploy, then move the domain.

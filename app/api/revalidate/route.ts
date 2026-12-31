@@ -2,7 +2,7 @@ import { revalidateTag } from "next/cache";
 import { type NextRequest, NextResponse } from "next/server";
 import { parseBody } from "next-sanity/webhook";
 
-const types = ["service", "faq", "review"];
+const types = ["service", "post", "faq", "review"];
 
 /** Sanity calls this when content is published, so edits appear without a new deployment. */
 export async function POST(req: NextRequest) {
