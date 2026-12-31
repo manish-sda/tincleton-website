@@ -1,11 +1,12 @@
-import Link from "next/link";
-import { ArrowUpRight, BatteryCharging, CircleHelp, Cog, House, PhoneCall, Star, RefreshCw } from "lucide-react";
 import { EnquiryForm } from "@/components/enquiry-form";
-import { FaqList, PhotoBanner, Reviews, Steps } from "@/components/sections";
+import { FaqList } from "@/components/faq-list";
+import { Hero } from "@/components/hero";
+import { Icon, type IconName } from "@/components/icons";
+import { PhotoBanner, Steps } from "@/components/sections";
 import { Accent, Button, JsonLd, PhoneButton, Picture, SmartLink } from "@/components/ui";
 import { reasons, serviceCards, steps, trustPoints } from "@/content/home";
 import type { ImageKey } from "@/lib/images";
-import { getHomeFaqs, getReviews } from "@/lib/sanity";
+import { getHomeFaqs } from "@/lib/sanity";
 import { businessSchema, pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -15,68 +16,30 @@ export const metadata = pageMetadata({
   path: "/",
 });
 
-const trustIcons = [Cog, House, RefreshCw, BatteryCharging];
+const trustIcons: IconName[] = ["gear", "house", "cycle", "plugs"];
 const strip: ImageKey[] = ["stripElectrician", "stripPlanning", "stripRoof", "heroInstall"];
-const heroLinks = [
-  ["Installation", "/services/solar-installation/"],
-  ["Maintenance", "/services/solar-system-maintenance/"],
-  ["Inspection", "/services/solar-system-inspection-investigation-service/"],
-];
 
 export default async function HomePage() {
-  const [faqs, { reviews, sample }] = await Promise.all([getHomeFaqs(), getReviews()]);
+  const faqs = await getHomeFaqs();
   return (
     <>
       <JsonLd data={businessSchema} />
 
-      {/* Hero */}
-      <section className="relative isolate mx-5 overflow-hidden rounded-xl bg-[#26384f] lg:mx-2.5">
-        <div className="absolute inset-0 -z-10">
-          <Picture name="heroInstall" sizes="100vw" eager />
-          <Picture name="heroCleaning" sizes="100vw" className="hero-second" decorative />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-black/5" />
-        </div>
-        <div className="flex min-h-[568px] flex-col justify-end gap-8 p-5 pt-28 lg:h-[70vh] lg:min-h-[630px] lg:flex-row lg:items-end lg:justify-between lg:px-[70px] lg:pb-7">
-          <div className="lg:max-w-[583px] lg:pb-14">
-            <h1 className="text-[38px] uppercase leading-none tracking-[-1px] text-white lg:text-[40px] lg:leading-[1.2] lg:tracking-[-2px]">Switch to Smarter</h1>
-            <h2 className="text-[38px] uppercase leading-none tracking-[-1px] text-white lg:text-[40px] lg:leading-[1.2] lg:tracking-[-2px]">Energy Today</h2>
-            <h2 className="mb-5 mt-4 max-w-[380px] text-xl uppercase leading-[1.3] text-white lg:text-[21px]">Solar &amp; Electrical Experts for Modern Living</h2>
-            <Button href="/book-online/">Let’s Power Up</Button>
-          </div>
-          <div className="w-full lg:w-[420px]">
-            <div className="relative isolate">
-              <Accent className="right-5 top-5 [clip-path:polygon(39px_0,100%_0,100%_40px,51px_27px)]" />
-              <div className="notch bg-white/90 p-5">
-                <div aria-hidden className="flex gap-1.5 text-sun">{[1, 2, 3, 4, 5].map((n) => <Star key={n} className="size-3.5 fill-current" />)}</div>
-                <p className="mt-2 font-heading text-[15px] font-semibold leading-normal text-ink">Trusted by<br />Businesses and Homeowners</p>
-                <a href={site.phone.href} className="mt-4 flex items-center gap-4 font-heading font-semibold text-ink">
-                  <PhoneCall aria-hidden className="size-8 shrink-0" />
-                  <span><span className="block text-[15px]">Call Now</span><span className="block text-lg lg:text-xl">{site.phone.display}</span></span>
-                </a>
-              </div>
-            </div>
-            <ul className="mt-4 flex justify-between font-heading text-xs font-semibold uppercase text-white">
-              {heroLinks.map(([label, href]) => <li key={href}><Link href={href} className="block rounded py-3.5 hover:text-sun sm:px-4">{label}</Link></li>)}
-            </ul>
-          </div>
-        </div>
-      </section>
+      <Hero />
 
-      {/* Trust points */}
-      <ul className="wrap grid divide-line max-lg:divide-y lg:grid-cols-4 lg:divide-x">
-        {trustPoints.map((t, i) => {
-          const Icon = trustIcons[i];
-          return (
-            <li key={t.title} className="flex flex-col items-center gap-3 py-7 text-center lg:min-h-[230px] lg:flex-row lg:items-start lg:gap-6 lg:px-8 lg:pt-16 lg:text-left">
-              <Icon aria-hidden strokeWidth={1.75} className="size-11 shrink-0 text-ink" />
-              <div><p className="font-heading text-lg font-semibold leading-snug text-ink">{t.title}</p><p className="text-xs leading-[2] text-ink">{t.text}</p></div>
-            </li>
-          );
-        })}
+      {/* Trust points: header, slider and this row fit on one screen */}
+      <ul className="wrap relative grid lg:h-[150px] lg:grid-cols-4">
+        {trustPoints.map((t, i) => (
+          <li key={t.title} className="flex flex-col items-center gap-3 border-line py-7 not-first:max-lg:border-t lg:not-first:border-l text-center lg:flex-row lg:items-start lg:justify-center lg:gap-6 lg:py-0 lg:pt-[42px] lg:text-left">
+            <Icon name={trustIcons[i]} className="size-[45px] text-ink" />
+            <div className="lg:w-[170px]"><p className="font-heading text-lg font-semibold leading-[1.4] text-ink">{t.title}</p><p className="text-xs leading-[1.9] text-ink">{t.text}</p></div>
+          </li>
+        ))}
+        <li aria-hidden className="absolute inset-y-0 left-1/2 hidden w-px overflow-hidden lg:block"><span className="travel block h-1/4 w-px bg-gradient-to-b from-transparent via-[#e2574c] to-sun" /></li>
       </ul>
 
       {/* About */}
-      <section className="wrap mt-8 grid items-center gap-10 lg:mt-14 lg:grid-cols-[388px_1fr] lg:gap-0 lg:pl-[30px]">
+      <section className="wrap mt-8 grid items-center gap-10 lg:mt-20 lg:grid-cols-[388px_1fr] lg:gap-0 lg:pl-[30px]">
         <div className="notch relative h-[420px] lg:h-[640px]"><Picture name="engineer" sizes="(min-width: 1024px) 388px, 100vw" /></div>
         <div className="lg:ml-[110px] lg:border-l lg:border-line lg:py-20 lg:pl-[110px]">
           <div className="max-w-[500px]">
@@ -101,10 +64,13 @@ export default async function HomePage() {
             {serviceCards.map((s) => (
               <li key={s.title}>
                 <SmartLink href={s.href} className="group relative isolate block">
-                  <Accent className="right-2.5 top-2.5 opacity-0 transition-opacity group-hover:opacity-100" />
+                  <span aria-hidden className="absolute right-2.5 top-2.5 -z-10 size-20 origin-bottom-left scale-50 rounded-xl bg-sun opacity-0 transition-[opacity,transform] duration-[600ms] group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100">
+                    <Icon name="arrowUpRight" className="absolute right-[15px] top-[17px] size-3.5 -translate-x-1.5 translate-y-1.5 text-ink transition-transform delay-100 duration-[600ms] group-hover:translate-x-0 group-hover:translate-y-0" />
+                  </span>
                   <div className="notch relative aspect-square">
-                    <Picture name={s.image} sizes="(min-width: 1024px) 407px, (min-width: 640px) 50vw, 100vw" className="transition-transform duration-500 group-hover:scale-105" />
-                    <div className="absolute inset-x-0 bottom-0 bg-white py-5 pl-[23px] pr-24 [clip-path:polygon(0_0,calc(100%-78px)_0,calc(100%-52px)_60%,100%_100%,0_100%)]">
+                    <Picture name={s.image} sizes="(min-width: 1024px) 1300px, (min-width: 640px) 1000px, 1100px" className="transition-transform duration-[1200ms] group-hover:scale-105" />
+                    <div className="absolute bottom-0 left-0 right-[21px] flex min-h-[63px] items-center gap-2 bg-white py-[17px] pl-[15px] pr-[78px] [clip-path:polygon(0_0,calc(100%-70px)_0,calc(100%-66px)_3px,calc(100%-48px)_calc(100%-26px),calc(100%-42px)_calc(100%-21px),100%_100%,0_100%)]">
+                      <Icon name="spark" className="size-[22px] text-ink" />
                       <h3 className="text-[15px] leading-normal">{s.title}</h3>
                     </div>
                   </div>
@@ -129,7 +95,7 @@ export default async function HomePage() {
       <div className="section-gap">
         <PhotoBanner name="expert" cardClass="lg:w-[427px]">
           <h2 className="pr-14 text-xl uppercase leading-[1.2] lg:pr-0 lg:text-[34px]">Talk to an Expert</h2>
-          <p className="mb-8 mt-8 font-semibold lg:mb-[68px]">Quick advice. Clear direction. Zero cost.</p>
+          <p className="mb-8 mt-6 font-semibold lg:mb-14 lg:mt-8">Quick advice. Clear direction. Zero cost.</p>
           <Button href="/book-online/">Get Started</Button>
         </PhotoBanner>
       </div>
@@ -154,14 +120,12 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <Reviews reviews={reviews} sample={sample} />
-
       <div className="section-gap">
-        <PhotoBanner name="future" cardClass="lg:mb-[-95px] lg:h-[595px] lg:w-[563px]">
-          <div className="flex h-full flex-col items-start lg:py-5">
+        <PhotoBanner name="future" cardClass="lg:h-full lg:max-h-[540px] lg:w-[563px]">
+          <div className="flex h-full flex-col items-start">
             <p className="eyebrow text-ink">24/7 Available</p>
             <h2 className="mt-3 pr-12 text-[38px] uppercase leading-none tracking-[-1px] lg:text-[50px] lg:leading-[1.2] lg:tracking-[-2px]">The future runs on <span className="text-sun">solar</span></h2>
-            <p className="mt-8 font-heading text-xl font-semibold uppercase text-ink lg:mt-10 lg:text-[34px] lg:leading-[1.2]">Be Part of It Today</p>
+            <p className="mt-8 font-heading text-xl font-semibold uppercase text-ink lg:mt-7 lg:text-[34px] lg:leading-[1.2]">Be Part of It Today</p>
             <p className="mb-8 mt-4 text-[13px] font-semibold">Smarter energy solutions that save money and power your tomorrow.</p>
             <div className="mt-auto flex flex-wrap gap-4"><Button href="/book-online/">Go Solar</Button><PhoneButton /></div>
           </div>
@@ -177,9 +141,9 @@ export default async function HomePage() {
           <p className="mt-5 font-semibold">Expert answers designed to guide you every step of the way.</p>
           <div className="relative isolate mt-8 max-w-[280px] lg:mt-[140px]">
             <Accent />
-            <ArrowUpRight aria-hidden className="absolute right-5 top-7 size-6 text-ink" />
+            <Icon name="arrowUpRight" className="absolute right-[23px] top-[29px] size-3.5 text-ink" />
             <div className="notch bg-sand p-5 pt-7">
-              <CircleHelp aria-hidden strokeWidth={1.5} className="size-11 text-ink" />
+              <Icon name="question" className="size-11 text-ink" />
               <h3 className="mb-10 mt-4 text-[17px] lg:text-xl">FAQs Made Simple</h3>
               <Button href="/faq/" bolt={false}>Learn More</Button>
             </div>
@@ -189,12 +153,24 @@ export default async function HomePage() {
       </section>
 
       {/* Enquiry */}
-      <section className="wrap section-gap grid gap-5 lg:grid-cols-2 lg:gap-[30px]" id="enquiry">
-        <div className="relative min-h-[395px] overflow-hidden rounded-xl"><Picture name="engineer" sizes="(min-width: 1024px) 625px, 100vw" decorative /></div>
-        <div className="notch bg-sun p-5 pt-10 text-white lg:p-[50px] lg:pt-[60px]">
-          <h2 className="title pr-14 text-white">Ready to go solar?</h2>
-          <p className="mt-3 text-sm leading-[1.6]">Tell us what you need, and we’ll handle the rest. Fast response, expert service, and solutions you can rely on.</p>
-          <EnquiryForm />
+      <section className="wrap section-gap" id="enquiry">
+        <div className="grid gap-5 lg:grid-cols-[1fr_1.35fr] lg:gap-[30px]">
+          <div className="relative flex min-h-[420px] flex-col justify-end overflow-hidden rounded-xl p-5 lg:p-[30px]">
+            <Picture name="engineer" sizes="(min-width: 1024px) 700px, 100vw" decorative />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+            <ul className="relative space-y-3 font-heading font-semibold text-white">
+              <li><a href={site.phone.href} className="flex items-center gap-4 rounded-lg bg-white/15 p-4 backdrop-blur-md transition-colors duration-500 hover:bg-sun hover:text-ink"><Icon name="phone" className="size-6" /><span><span className="block text-xs font-medium">Call us</span>{site.phone.display}</span></a></li>
+              <li><a href={`mailto:${site.email}`} className="flex items-center gap-4 rounded-lg bg-white/15 p-4 backdrop-blur-md transition-colors duration-500 hover:bg-sun hover:text-ink"><Icon name="email" className="size-6" /><span><span className="block text-xs font-medium">Email us</span>{site.email}</span></a></li>
+            </ul>
+          </div>
+          <div className="relative isolate">
+            <Accent />
+            <div className="notch h-full bg-sand p-5 pt-9 lg:p-[45px]">
+              <h2 className="title pr-14">Ready to go solar?</h2>
+              <p className="mt-3 max-w-[520px] text-[15px] leading-[1.7]">Tell us what you need, and we’ll handle the rest. Fast response, expert service, and solutions you can rely on.</p>
+              <EnquiryForm />
+            </div>
+          </div>
         </div>
       </section>
     </>

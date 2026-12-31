@@ -1,3 +1,5 @@
+import type { ImageKey } from "./images";
+
 /** Business facts used across the site. Change them here only. */
 export const site = {
   name: "Tincleton Solar",
@@ -12,26 +14,34 @@ export const site = {
     postcode: "DT2 8QW",
     country: "GB",
   },
+  // These open each network's homepage, as on the old site. Replace with Tincleton's own profiles.
+  social: [
+    { name: "Instagram", icon: "instagram", href: "https://www.instagram.com/" },
+    { name: "Yelp", icon: "yelp", href: "https://www.yelp.com/" },
+    { name: "Facebook", icon: "facebook", href: "https://www.facebook.com/" },
+  ],
 } as const;
 
 /** False until launch: hides the site from Google and allows sample content. */
 export const isLive = process.env.NEXT_PUBLIC_SITE_LIVE === "true";
 
-type NavLink = { label: string; href: string; children?: NavLink[] };
+export type NavChild = { label: string; href: string; text?: string; image?: ImageKey };
+type NavLink = { label: string; href: string; mega?: boolean; children: NavChild[] };
 
 export const nav: NavLink[] = [
   {
     label: "Services",
     href: "/services/",
+    mega: true,
     children: [
-      { label: "Solar Installation", href: "/services/solar-installation/" },
-      { label: "Solar System Inspection & Investigation Service", href: "/services/solar-system-inspection-investigation-service/" },
-      { label: "Solar System Maintenance", href: "/services/solar-system-maintenance/" },
-      { label: "Solar System Performance & Asset Management", href: "/services/solar-system-performance-asset-management/" },
-      { label: "Solar System Repair", href: "/services/solar-system-repair/" },
-      { label: "Electrical Installations", href: "https://neraelectrics.co.uk" },
-      { label: "Battery Installation", href: "/services/battery-installation/" },
-      { label: "Electric Vehicle Charging", href: "/services/electric-vehicle-charging/" },
+      { label: "Solar Installation", href: "/services/solar-installation/", text: "New systems for homes and businesses", image: "svcInstallation" },
+      { label: "Solar System Repair", href: "/services/solar-system-repair/", text: "Fault finding, wiring and inverters", image: "svcRepair" },
+      { label: "Solar System Maintenance", href: "/services/solar-system-maintenance/", text: "Cleaning, servicing and checks", image: "svcMaintenance" },
+      { label: "Inspection & Investigation", href: "/services/solar-system-inspection-investigation-service/", text: "Find out why output has dropped", image: "svcInspection" },
+      { label: "Performance & Asset Management", href: "/services/solar-system-performance-asset-management/", text: "Monitoring to protect your investment", image: "svcPerformance" },
+      { label: "Battery Installation", href: "/services/battery-installation/", text: "Store spare solar energy for later", image: "svcBattery" },
+      { label: "Electric Vehicle Charging", href: "/services/electric-vehicle-charging/", text: "Chargers for home and work", image: "svcEv" },
+      { label: "Electrical Installations", href: "https://neraelectrics.co.uk", text: "With our partner, NERA Electrical", image: "svcElectrical" },
     ],
   },
   {

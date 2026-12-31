@@ -1,9 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
-import { PhoneCall, Zap } from "lucide-react";
 import type { ReactNode } from "react";
 import { image, type ImageKey } from "@/lib/images";
 import { site } from "@/lib/site";
+import { Icon } from "./icons";
 
 export function SmartLink({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
   return href.startsWith("/") ? (
@@ -13,12 +13,15 @@ export function SmartLink({ href, className, children }: { href: string; classNa
   );
 }
 
-const button = "inline-flex min-h-[46px] items-center justify-center rounded px-6 font-heading text-xs font-semibold uppercase transition-colors lg:min-h-[50px]";
+/** Buttons fill with colour from below on hover. */
+export const buttonBase =
+  "group/btn relative isolate inline-flex min-h-[46px] items-center justify-center gap-3 overflow-hidden rounded px-[26px] font-heading text-xs font-semibold uppercase leading-none transition-colors duration-500 lg:min-h-[50px] " +
+  "before:absolute before:inset-0 before:-z-10 before:origin-bottom before:scale-y-0 before:bg-sun before:transition-transform before:duration-500 hover:before:scale-y-100";
 
 export function Button({ href, children, bolt = true }: { href: string; children: ReactNode; bolt?: boolean }) {
   return (
-    <SmartLink href={href} className={`${button} gap-3 bg-ink text-white hover:bg-sun hover:text-ink [&:hover_svg]:text-ink`}>
-      {bolt && <Zap aria-hidden className="size-4 fill-current text-sun" />}
+    <SmartLink href={href} className={`${buttonBase} bg-ink text-white hover:text-ink`}>
+      {bolt && <Icon name="spark" className="size-5 text-sun transition-colors duration-500 group-hover/btn:text-ink" />}
       {children}
     </SmartLink>
   );
@@ -26,8 +29,8 @@ export function Button({ href, children, bolt = true }: { href: string; children
 
 export function PhoneButton() {
   return (
-    <a href={site.phone.href} className={`${button} gap-3 bg-sand text-ink hover:bg-sun`}>
-      <PhoneCall aria-hidden className="size-4" />
+    <a href={site.phone.href} className={`${buttonBase} bg-sand text-ink`}>
+      <Icon name="phone" className="size-5 text-sun transition-colors duration-500 group-hover/btn:text-ink" />
       {site.phone.display}
     </a>
   );

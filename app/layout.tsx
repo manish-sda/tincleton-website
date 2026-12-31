@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const pathway = localFont({ src: "./fonts/pathway-extreme-latin-opsz-normal.woff2", variable: "--font-pathway", weight: "100 900", display: "swap" });
+const pathway = localFont({ src: "./fonts/pathway-extreme-latin-wght-normal.woff2", variable: "--font-pathway", weight: "100 900", display: "swap" });
 const inter = localFont({ src: "./fonts/inter-latin-wght-normal.woff2", variable: "--font-inter", weight: "100 900", display: "swap" });
 
 export const metadata: Metadata = { metadataBase: new URL(site.url), title: site.name };

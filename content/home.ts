@@ -1,5 +1,5 @@
 import type { ImageKey } from "@/lib/images";
-import type { Faq, Review, Step } from "./types";
+import type { Faq, Step } from "./types";
 
 export const trustPoints = [
   { title: "15+ Years Strong", text: "Experience You Can Trust" },
@@ -40,10 +40,3 @@ export const faqs: Faq[] = [
   { question: "Will solar work during power cuts?", answer: "Standard systems shut off during outages for safety, but with battery backup, you can still have power when the grid goes down." },
   { question: "How much can I save with solar?", answer: "Savings vary based on usage, but most users see a significant reduction in electricity bills over time." },
 ];
-
-/** Layout placeholders. Never shown once the site is live. Real reviews are added in Sanity. */
-export const sampleReviews: Review[] = [1, 2, 3].map((n) => ({
-  quote: "Sample review. This text only shows how the section will look. Add genuine customer reviews in Sanity to replace it.",
-  name: `Sample customer ${n}`,
-  location: "Placeholder",
-}));

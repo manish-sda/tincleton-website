@@ -2,11 +2,13 @@
 
 import { Resend } from "resend";
 import { z } from "zod";
+import { enquiryTypes } from "@/content/enquiry";
 import { site } from "@/lib/site";
 
 const oneLine = (max: number) => z.string().trim().min(1).max(max).regex(/^[^\r\n]*$/);
 
 const schema = z.object({
+  service: z.enum(enquiryTypes).or(z.literal("")),
   firstName: oneLine(80),
   lastName: oneLine(80),
   email: z.email().max(200),
@@ -20,7 +22,7 @@ export async function sendEnquiry(_: EnquiryState, form: FormData): Promise<Enqu
   // Hidden field: people never see it, bots fill it in.
   if (form.get("company")) return { status: "sent" };
 
-  const values = Object.fromEntries(["firstName", "lastName", "email", "phone", "message"].map((k) => [k, String(form.get(k) ?? "")]));
+  const values = Object.fromEntries(["service", "firstName", "lastName", "email", "phone", "message"].map((k) => [k, String(form.get(k) ?? "")]));
   const parsed = schema.safeParse(values);
   if (!parsed.success) return { status: "error", message: "Please check your name, email, phone number and message, then try again.", values };
 
@@ -42,7 +44,7 @@ export async function sendEnquiry(_: EnquiryState, form: FormData): Promise<Enqu
       to: ENQUIRY_TO,
       replyTo: d.email,
       subject: `Website enquiry from ${d.firstName} ${d.lastName}`,
-      text: `Name: ${d.firstName} ${d.lastName}\nEmail: ${d.email}\nPhone: ${d.phone || "not given"}\n\n${d.message}`,
+      text: `Interested in: ${d.service || "not given"}\nName: ${d.firstName} ${d.lastName}\nEmail: ${d.email}\nPhone: ${d.phone || "not given"}\n\n${d.message}`,
     });
     if (error) {
       console.error("Enquiry form:", error.name);

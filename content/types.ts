@@ -1,6 +1,5 @@
 export type Step = { title: string; text: string };
 export type Faq = { question: string; answer: string };
-export type Review = { quote: string; name: string; location?: string; source?: string };
 
 export type Service = {
   slug: string;

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Leaf, PoundSterling, Rocket, Timer, Trophy, Zap } from "lucide-react";
-import { CtaRow, Reviews, Steps } from "@/components/sections";
+import { Leaf, PoundSterling, Rocket, Timer, Trophy } from "lucide-react";
+import { Icon as SiteIcon } from "@/components/icons";
+import { CtaRow, Steps } from "@/components/sections";
 import { Accent, Button, JsonLd, Picture } from "@/components/ui";
 import type { ImageKey } from "@/lib/images";
-import { getReviews, getService, getServiceSlugs } from "@/lib/sanity";
+import { getService, getServiceSlugs } from "@/lib/sanity";
 import { breadcrumbSchema, businessSchema, pageMetadata, serviceSchema } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -28,7 +29,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ServicePage({ params }: Props) {
   const s = await getService((await params).slug);
   if (!s) notFound();
-  const { reviews, sample } = await getReviews();
   const photo = photos[s.slug] ?? photos["solar-installation"];
   return (
     <>
@@ -97,11 +97,10 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       <Steps eyebrow="What to Expect" title="How it works" steps={s.steps} />
-      <Reviews reviews={reviews} sample={sample} />
 
       <section className="section-gap -mb-16 grid min-h-[480px] place-items-center bg-cream px-5 py-20 text-center lg:-mb-[126px] lg:min-h-[720px]">
         <div className="flex max-w-[850px] flex-col items-center">
-          <Zap aria-hidden className="size-9 fill-current text-sun" />
+          <SiteIcon name="spark" className="size-9 text-sun" />
           <h2 className="mt-6 text-[30px] uppercase leading-[1.2] lg:text-[54px]">Engineered for <span className="text-sun">performance.</span> Trusted for <span className="text-sun">quality.</span></h2>
           <p className="mb-10 mt-6 font-heading text-base font-semibold text-ink lg:text-xl">Delivering high-standard solar solutions with precision, reliability, and care.</p>
           <div className="rounded shadow-[0_0_70px_35px_rgb(240_110_60/0.45)]"><Button href="/contact/">Start Your Project</Button></div>

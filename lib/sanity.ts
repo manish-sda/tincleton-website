@@ -1,8 +1,7 @@
 import { createClient } from "next-sanity";
-import { faqs as localFaqs, sampleReviews } from "@/content/home";
+import { faqs as localFaqs } from "@/content/home";
 import { services } from "@/content/services";
-import type { Faq, Review, Service } from "@/content/types";
-import { isLive } from "./site";
+import type { Faq, Service } from "@/content/types";
 
 export const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID ?? "";
 export const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
@@ -38,11 +37,4 @@ export async function getServiceSlugs(): Promise<string[]> {
 export async function getHomeFaqs(): Promise<Faq[]> {
   const docs = await query<Faq[]>(`*[_type == "faq" && showOnHome == true] | order(order asc){question, answer}`, {}, "faq");
   return docs?.length ? docs : localFaqs;
-}
-
-/** Genuine reviews from Sanity. Samples appear on previews only. */
-export async function getReviews(): Promise<{ reviews: Review[]; sample: boolean }> {
-  const docs = await query<Review[]>(`*[_type == "review" && genuine == true] | order(date desc)[0...6]{quote, name, location, source}`, {}, "review");
-  if (docs?.length) return { reviews: docs, sample: false };
-  return { reviews: isLive ? [] : sampleReviews, sample: true };
 }

@@ -7,8 +7,8 @@
   "stripElectrician": { "src": "2025/11/GettyImages-2197357382.jpg", "width": 432, "height": 709, "alt": "Electrician working on a distribution board" },
   "stripPlanning": { "src": "2025/11/GettyImages-2224307786.jpg", "width": 432, "height": 709, "alt": "Two people reviewing building plans" },
   "stripRoof": { "src": "2026/01/2151972756.jpg", "width": 1500, "height": 1050, "alt": "Installer in a safety harness fitting a panel on a tiled roof" },
-  "expert": { "src": "2026/01/2367387.jpg", "width": 1500, "height": 1000, "alt": "Three engineers connecting a large solar array" },
-  "future": { "src": "2025/10/GettyImages-1408152922-scaled.jpg", "width": 2560, "height": 1707, "alt": "Electrician with a toolbox discussing work with a homeowner" },
+  "expert": { "src": "2026/01/2367387.jpg", "width": 1600, "height": 900, "alt": "Three engineers connecting a large solar array" },
+  "future": { "src": "2025/10/GettyImages-1408152922-scaled.jpg", "width": 1600, "height": 789, "alt": "Electrician with a toolbox discussing work with a homeowner" },
   "svcElectrical": { "src": "2026/06/Electrical-406x406-1.jpg", "width": 406, "height": 406, "alt": "Installer lifting a solar panel into place on a roof" },
   "svcInspection": { "src": "2026/06/SolarSystem-invspection-and-investigation-service-1280x400-1.jpg", "width": 1280, "height": 400, "alt": "Engineers inspecting a solar panel" },
   "svcInstallation": { "src": "2026/06/Solar-Installation-1280_400-1.jpg", "width": 1280, "height": 400, "alt": "Installer standing beside newly fitted solar panels on a tiled roof" },
@@ -18,5 +18,6 @@
   "svcEv": { "src": "2026/06/Electric-Vehicle-Charging-1280_400.jpg", "width": 1280, "height": 400, "alt": "Electric car charging outside a house with rooftop solar panels" },
   "svcBattery": { "src": "2026/06/Battery-Installation-1280x400-1.jpg", "width": 1280, "height": 400, "alt": "Engineer installing a wall-mounted home battery" },
   "installPetals": { "src": "2026/06/Solar-Installation-1080_1080.jpg", "width": 1080, "height": 1080, "alt": "Engineer drilling a solar panel mount on a roof" },
-  "installStandards": { "src": "2026/06/Solar-Installation1700_1148.jpg", "width": 1600, "height": 1080, "alt": "Engineer in a hard hat holding a drill beside solar panels" }
+  "installStandards": { "src": "2026/06/Solar-Installation1700_1148.jpg", "width": 1600, "height": 1080, "alt": "Engineer in a hard hat holding a drill beside solar panels" },
+  "heroInspection": { "src": "2026/06/young-asian-inspector-engineer-man-use-laptop-computer-working-solar-farm-technician-supervisor-male-white-helmet-checking-operation-sun-photovoltaic-solar-panel-station-copy-space-scaled.jpg", "width": 1600, "height": 1064, "alt": "Engineer in a white hard hat checking a solar farm on a laptop" }
 }

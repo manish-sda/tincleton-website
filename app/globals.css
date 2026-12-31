@@ -57,13 +57,37 @@
   @media (width >= 64rem) { font-size: 40px; line-height: 1.3; }
 }
 
-@keyframes hero-swap {
-  0%, 45% { opacity: 0; }
-  50%, 95% { opacity: 1; }
-  100% { opacity: 0; }
+/* One shared motion curve, so every transition feels the same. */
+@theme {
+  --ease-soft: cubic-bezier(0.22, 0.8, 0.26, 1);
+  --default-transition-duration: 450ms;
+  --default-transition-timing-function: var(--ease-soft);
 }
 
-@utility hero-second {
-  opacity: 0;
-  animation: hero-swap 10s linear infinite;
+/* Slow zoom on the visible hero slide. */
+@keyframes slow-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.14); }
+}
+
+@utility slow-zoom {
+  animation: slow-zoom 9s linear both;
+}
+
+/* Spark of light that travels down the divider under the hero. */
+@keyframes travel {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(500%); }
+}
+
+@utility travel {
+  animation: travel 4.5s ease-in-out infinite;
+}
+
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-10px); }
+}
+
+@utility menu-in {
+  animation: menu-in 450ms var(--ease-soft);
 }
