@@ -87,7 +87,7 @@ export function Hero() {
                   type="button"
                   aria-pressed={i === current}
                   onClick={() => show(i)}
-                  className={`relative min-h-[42px] overflow-hidden rounded px-2.5 font-heading text-[11px] font-semibold uppercase text-white transition-colors duration-500 hover:bg-black/30 lg:px-[22px] lg:text-xs ${i === current ? "bg-black/35" : ""}`}
+                  className={`relative min-h-[42px] overflow-hidden rounded px-1.5 font-heading text-[10px] min-[360px]:px-2.5 min-[360px]:text-[11px] font-semibold uppercase text-white transition-colors duration-500 hover:bg-black/30 lg:px-[22px] lg:text-xs ${i === current ? "bg-black/35" : ""}`}
                 >
                   {s.label}
                 </button>

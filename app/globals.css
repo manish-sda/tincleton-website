@@ -74,14 +74,19 @@
   animation: slow-zoom 9s linear both;
 }
 
-/* Spark of light that travels down the divider under the hero. */
 @keyframes travel {
   from { transform: translateY(-100%); }
   to { transform: translateY(500%); }
 }
 
+/* Spark of light that travels down the timeline on the About page. */
 @utility travel {
   animation: travel 4.5s ease-in-out infinite;
+}
+
+/* White title tab on service cards. */
+@utility card-label {
+  clip-path: polygon(0.0px 12.0px, 0.8px 6.8px, 3.0px 3.0px, 6.8px 0.8px, 12.0px 0.0px, calc(100% - 80.0px) 0.0px, calc(100% - 75.9px) 0.5px, calc(100% - 72.5px) 2.0px, calc(100% - 69.9px) 4.5px, calc(100% - 68.0px) 8.0px, calc(100% - 53.5px) calc(100% - 30.0px), calc(100% - 52.0px) calc(100% - 27.4px), calc(100% - 50.1px) calc(100% - 25.1px), calc(100% - 47.8px) calc(100% - 23.2px), calc(100% - 45.0px) calc(100% - 21.5px), 100% 100%, 0px 100%);
 }
 
 @keyframes menu-in {
@@ -101,4 +106,16 @@
   .article ul { @apply list-disc space-y-2.5 pl-6 marker:text-sun; }
   .article ol { @apply list-decimal space-y-2.5 pl-6; }
   .prose-link { @apply font-medium text-ink underline decoration-sun decoration-2 underline-offset-4 transition-colors hover:bg-sun; }
+}
+
+/* Page change: the old page fades out, then the new one rises in. The header stays still. */
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; transform: translateY(22px); } }
+::view-transition-old(.page) { animation: page-out 260ms ease-in both; }
+::view-transition-new(.page) { animation: page-in 650ms 220ms var(--ease-soft) both; }
+::view-transition-group(site-header), ::view-transition-group(nav-progress) { z-index: 10; animation: none; }
+::view-transition-old(site-header), ::view-transition-old(nav-progress) { display: none; }
+::view-transition-new(site-header), ::view-transition-new(nav-progress) { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*), ::view-transition-new(*), ::view-transition-group(*) { animation: none !important; }
 }

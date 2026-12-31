@@ -33,7 +33,7 @@ export default function ContactPage() {
           </li>
         ))}
       </ul>
-      <EnquirySection h1 title="Reliable support starts here" text="Reach out today for honest advice and solutions you can depend on." image="contact" />
+      <EnquirySection h1 title="Reliable support *starts here*" text="Reach out today for honest advice and solutions you can depend on." image="contact" />
       <section className="wrap section-gap text-center">
         <p className="eyebrow text-ink">What to Expect</p>
         <h2 className="title mt-3">Let’s talk solar</h2>

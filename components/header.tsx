@@ -19,8 +19,8 @@ const panel = (open: boolean) =>
 function MegaItem({ item, ready }: { item: NavChild; ready: boolean }) {
   const photo = item.image && image(item.image);
   return (
-    <SmartLink href={item.href} className="group/item flex items-center gap-4 rounded-xl p-3 transition-colors hover:bg-sand">
-      <span className="relative size-[60px] shrink-0 overflow-hidden rounded-lg bg-sand">
+    <SmartLink href={item.href} className="group/item flex items-center gap-4 rounded-xl px-3 py-2.5 transition-colors hover:bg-sand">
+      <span className="relative size-[54px] shrink-0 overflow-hidden rounded-lg bg-sand">
         {ready && photo && <Image src={photo.src} alt="" fill sizes="190px" className="object-cover transition-transform duration-700 group-hover/item:scale-110" />}
       </span>
       <span className="min-w-0 flex-1">
@@ -67,7 +67,7 @@ export function Header() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 bg-white">
+    <header className="sticky top-0 z-50 bg-white [view-transition-name:site-header]">
       <div className="wrap relative flex h-[60px] items-center justify-between lg:h-[100px]">
         <Link href="/" aria-label="Tincleton Solar home">
           <Image src={logo.src} width={logo.width} height={logo.height} alt={logo.alt} sizes="292px" className="h-auto w-[150px] lg:w-[292px]" loading="eager" />
@@ -96,6 +96,7 @@ export function Header() {
                         <p className="eyebrow px-3 text-ink">Our services</p>
                         <ul className="mt-2 grid grid-cols-2 gap-1">
                           {item.children.map((c) => <li key={c.href}><MegaItem item={c} ready={megaReady} /></li>)}
+                          <li className="flex"><Link href={item.href} className="group/all flex flex-1 items-center gap-4 rounded-xl p-3 font-heading text-[15px] font-semibold text-ink transition-colors hover:bg-sand"><span className="grid size-[54px] shrink-0 place-items-center rounded-lg bg-sun"><Icon name="arrowUpRight" className="size-4 transition-transform group-hover/all:-translate-y-0.5 group-hover/all:translate-x-0.5" /></span>View all services</Link></li>
                         </ul>
                       </div>
                       <div className="notch flex flex-col items-start bg-sun p-7 pt-9">

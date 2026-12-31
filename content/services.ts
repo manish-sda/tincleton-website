@@ -13,19 +13,23 @@ export const services: Service[] = [
     "benefits": [
       {
         "title": "Long-term savings",
-        "text": "Reduce energy costs consistently over the years with reliable solar performance."
+        "text": "Reduce energy costs consistently over the years with reliable solar performance.",
+        "icon": "piggy"
       },
       {
         "title": "Quick installation",
-        "text": "Fast, hassle-free setup with minimal disruption to your routine."
+        "text": "Fast, hassle-free setup with minimal disruption to your routine.",
+        "icon": "tools"
       },
       {
         "title": "Future-ready technology",
-        "text": "Built to adapt with evolving energy needs and innovations."
+        "text": "Built to adapt with evolving energy needs and innovations.",
+        "icon": "chip"
       },
       {
         "title": "Sustainable energy",
-        "text": "Switch to clean, renewable power and reduce your carbon footprint."
+        "text": "Switch to clean, renewable power and reduce your carbon footprint.",
+        "icon": "leaf"
       }
     ],
     "pitch": {
@@ -78,19 +82,23 @@ export const services: Service[] = [
     "benefits": [
       {
         "title": "Restore performance fast",
-        "text": "Get your system back to full efficiency. We quickly diagnose faults and restore performance to ensure your solar system delivers optimal energy output."
+        "text": "Get your system back to full efficiency. We quickly diagnose faults and restore performance to ensure your solar system delivers optimal energy output.",
+        "icon": "gauge"
       },
       {
         "title": "Protect your investment",
-        "text": "Avoid long-term damage and losses. Timely repairs prevent bigger issues, helping you maintain system value and extend its lifespan."
+        "text": "Avoid long-term damage and losses. Timely repairs prevent bigger issues, helping you maintain system value and extend its lifespan.",
+        "icon": "shield"
       },
       {
         "title": "Expert repair service",
-        "text": "Handled by skilled professionals. From wiring issues to inverter faults, our team delivers precise, safe, and reliable repair solutions."
+        "text": "Handled by skilled professionals. From wiring issues to inverter faults, our team delivers precise, safe, and reliable repair solutions.",
+        "icon": "userGear"
       },
       {
         "title": "Cost-effective fixes",
-        "text": "Save more with smart repairs. We resolve issues efficiently, reducing downtime and avoiding costly replacements or unnecessary expenses."
+        "text": "Save more with smart repairs. We resolve issues efficiently, reducing downtime and avoiding costly replacements or unnecessary expenses.",
+        "icon": "pound"
       }
     ],
     "pitch": {
@@ -144,19 +152,23 @@ export const services: Service[] = [
     "benefits": [
       {
         "title": "Maximise energy output",
-        "text": "Ensure your system generates optimal power daily. We fine-tune performance to deliver consistent and efficient energy production."
+        "text": "Ensure your system generates optimal power daily. We fine-tune performance to deliver consistent and efficient energy production.",
+        "icon": "solarPanel"
       },
       {
         "title": "Panel cleaning & care",
-        "text": "Remove dirt, debris, and blockages. Clean panels absorb more sunlight, improving overall efficiency."
+        "text": "Remove dirt, debris, and blockages. Clean panels absorb more sunlight, improving overall efficiency.",
+        "icon": "broom"
       },
       {
         "title": "Protect your investment",
-        "text": "Prevent long-term damage with regular maintenance. Keep your solar system safe, reliable, and future-ready."
+        "text": "Prevent long-term damage with regular maintenance. Keep your solar system safe, reliable, and future-ready.",
+        "icon": "shield"
       },
       {
         "title": "Reliable support",
-        "text": "Expert help when you need it most. Our team is always ready to assist with inspections, repairs, and guidance."
+        "text": "Expert help when you need it most. Our team is always ready to assist with inspections, repairs, and guidance.",
+        "icon": "headset"
       }
     ],
     "pitch": {
@@ -209,19 +221,23 @@ export const services: Service[] = [
     "benefits": [
       {
         "title": "Lower energy dependence",
-        "text": "Reduce reliance on grid electricity and take control of your power usage."
+        "text": "Reduce reliance on grid electricity and take control of your power usage.",
+        "icon": "plug"
       },
       {
         "title": "Durable & weather-resistant",
-        "text": "Built to withstand harsh conditions while maintaining efficiency."
+        "text": "Built to withstand harsh conditions while maintaining efficiency.",
+        "icon": "weather"
       },
       {
         "title": "Fast turnaround",
-        "text": "Quick installation process with minimal disruption to your routine."
+        "text": "Quick installation process with minimal disruption to your routine.",
+        "icon": "stopwatch"
       },
       {
         "title": "Long-term ROI",
-        "text": "A smart investment that pays off through consistent savings over time."
+        "text": "A smart investment that pays off through consistent savings over time.",
+        "icon": "chartLine"
       }
     ],
     "pitch": {
@@ -274,19 +290,23 @@ export const services: Service[] = [
     "benefits": [
       {
         "title": "Proactive maintenance",
-        "text": "Stay ahead of system issues. Scheduled servicing keeps your solar system efficient, reliable, and problem-free."
+        "text": "Stay ahead of system issues. Scheduled servicing keeps your solar system efficient, reliable, and problem-free.",
+        "icon": "calendar"
       },
       {
         "title": "Long-term performance assurance",
-        "text": "Built for sustained efficiency. We ensure your system continues to deliver consistent results year after year."
+        "text": "Built for sustained efficiency. We ensure your system continues to deliver consistent results year after year.",
+        "icon": "clipboard"
       },
       {
         "title": "Increase system value",
-        "text": "Protect and enhance your solar investment. Our asset management services extend system lifespan and maintain long-term performance and reliability."
+        "text": "Protect and enhance your solar investment. Our asset management services extend system lifespan and maintain long-term performance and reliability.",
+        "icon": "trendUp"
       },
       {
         "title": "Data-driven insights",
-        "text": "Make smarter energy decisions. We analyse system data to optimise performance and improve long-term efficiency."
+        "text": "Make smarter energy decisions. We analyse system data to optimise performance and improve long-term efficiency.",
+        "icon": "chartBars"
       }
     ],
     "pitch": {
@@ -340,19 +360,23 @@ export const services: Service[] = [
     "benefits": [
       {
         "title": "Longer backup power",
-        "text": "Store excess energy and keep your home or business powered during outages with reliable battery storage solutions."
+        "text": "Store excess energy and keep your home or business powered during outages with reliable battery storage solutions.",
+        "icon": "batteryFull"
       },
       {
         "title": "Quick installation",
-        "text": "Fast, professional installation with minimal disruption, ensuring your battery system is up and running efficiently."
+        "text": "Fast, professional installation with minimal disruption, ensuring your battery system is up and running efficiently.",
+        "icon": "tools"
       },
       {
         "title": "Future-ready energy storage",
-        "text": "Designed to integrate seamlessly with solar systems, smart energy management, and evolving energy technologies."
+        "text": "Designed to integrate seamlessly with solar systems, smart energy management, and evolving energy technologies.",
+        "icon": "chip"
       },
       {
         "title": "Lower energy costs",
-        "text": "Store energy when it's available and use it when you need it most, helping reduce grid dependence and electricity bills."
+        "text": "Store energy when it's available and use it when you need it most, helping reduce grid dependence and electricity bills.",
+        "icon": "piggy"
       }
     ],
     "pitch": {
@@ -405,19 +429,23 @@ export const services: Service[] = [
     "benefits": [
       {
         "title": "Charge at your convenience",
-        "text": "Enjoy fast, reliable charging from the comfort of your home or business premises."
+        "text": "Enjoy fast, reliable charging from the comfort of your home or business premises.",
+        "icon": "charger"
       },
       {
         "title": "Hassle-free setup",
-        "text": "Our certified installers handle everything from assessment to installation and testing."
+        "text": "Our certified installers handle everything from assessment to installation and testing.",
+        "icon": "clipboard"
       },
       {
         "title": "Smart EV technology",
-        "text": "Future-proof charging systems with intelligent features, monitoring, and energy management."
+        "text": "Future-proof charging systems with intelligent features, monitoring, and energy management.",
+        "icon": "phoneApp"
       },
       {
         "title": "Lower running costs",
-        "text": "Save money compared to public charging while maximising efficiency and convenience."
+        "text": "Save money compared to public charging while maximising efficiency and convenience.",
+        "icon": "pound"
       }
     ],
     "pitch": {

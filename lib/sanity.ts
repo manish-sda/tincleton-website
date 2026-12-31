@@ -20,7 +20,7 @@ async function query<T>(groq: string, params: Record<string, string>, type: stri
 }
 
 const serviceFields = `"slug": slug.current, title, seoTitle, seoDescription, eyebrow, lead, intro,
-  benefits[]{title, text}, pitch, standards, steps[]{title, text}, closing`;
+  benefits[]{title, text, icon}, pitch, standards, steps[]{title, text}, closing`;
 
 export async function getService(slug: string): Promise<Service | null> {
   const local = services.find((s) => s.slug === slug) ?? null;

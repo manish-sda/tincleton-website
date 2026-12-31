@@ -11,7 +11,7 @@ export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={`${pathway.variable} ${inter.variable}`}>
+    <html lang="en-GB" data-scroll-behavior="smooth" className={`${pathway.variable} ${inter.variable}`}>
       <body>{children}</body>
     </html>
   );

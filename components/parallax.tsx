@@ -19,9 +19,9 @@ export function Parallax({ children }: { children: ReactNode }) {
       const r = frame.getBoundingClientRect();
       const travel = window.innerHeight + r.height;
       const target = Math.max(-1, Math.min(1, 1 - (2 * r.bottom) / travel));
-      shown = first ? target : shown + (target - shown) * 0.09;
+      shown = first ? target : shown + (target - shown) * 0.06;
       first = false;
-      el.style.transform = `translate3d(0, ${(shown * 9).toFixed(3)}%, 0)`;
+      el.style.transform = `translate3d(0, ${(shown * 3).toFixed(3)}%, 0)`;
       raf = Math.abs(target - shown) > 0.0005 ? requestAnimationFrame(tick) : 0;
     };
     const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
@@ -43,5 +43,5 @@ export function Parallax({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  return <div ref={ref} className="absolute inset-x-0 -inset-y-[12%] will-change-transform">{children}</div>;
+  return <div ref={ref} className="absolute inset-x-0 -inset-y-[4%] will-change-transform">{children}</div>;
 }

@@ -2,11 +2,13 @@ import { EnquirySection } from "@/components/enquiry-section";
 import { FaqList } from "@/components/faq-list";
 import { Hero } from "@/components/hero";
 import { Icon } from "@/components/icons";
+import { PostGrid } from "@/components/posts";
+import { Reveal } from "@/components/reveal";
 import { PhotoBanner, ServiceGrid, Steps, TrustRow } from "@/components/sections";
 import { Accent, Button, JsonLd, PhoneButton, Picture } from "@/components/ui";
 import { reasons, steps, trustPoints } from "@/content/home";
 import type { ImageKey } from "@/lib/images";
-import { getHomeFaqs } from "@/lib/sanity";
+import { getHomeFaqs, getPosts } from "@/lib/sanity";
 import { businessSchema, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -18,7 +20,7 @@ export const metadata = pageMetadata({
 const strip: ImageKey[] = ["stripElectrician", "stripPlanning", "stripRoof", "heroInstall"];
 
 export default async function HomePage() {
-  const faqs = await getHomeFaqs();
+  const [faqs, posts] = await Promise.all([getHomeFaqs(), getPosts()]);
   return (
     <>
       <JsonLd data={businessSchema} />
@@ -57,9 +59,9 @@ export default async function HomePage() {
       {/* Photo strip */}
       <div className="wrap section-gap grid grid-cols-2 gap-5 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-line">
         {strip.map((name, i) => (
-          <div key={name} className={`lg:flex lg:pb-24 lg:pt-[76px] ${i === 0 ? "lg:justify-start" : i === 3 ? "lg:justify-end" : "lg:justify-center"}`}>
+          <Reveal key={name} order={i} step={220} className={`lg:flex lg:pb-24 lg:pt-[76px] ${i === 0 ? "lg:justify-start" : i === 3 ? "lg:justify-end" : "lg:justify-center"}`}>
             <div className="notch relative h-[260px] w-full lg:h-[350px] lg:w-[220px]"><Picture name={name} sizes="(min-width: 1024px) 220px, 50vw" decorative /></div>
-          </div>
+          </Reveal>
         ))}
       </div>
 
@@ -126,8 +128,20 @@ export default async function HomePage() {
       </section>
 
       <div className="section-gap">
-        <EnquirySection title="Ready to go solar?" text="Tell us what you need, and we’ll handle the rest. Fast response, expert service, and solutions you can rely on." image="engineer" />
+        <EnquirySection title="Ready to go *solar?*" text="Tell us what you need, and we’ll handle the rest. Fast response, expert service, and solutions you can rely on." image="engineer" />
       </div>
+
+      {/* Latest articles */}
+      <section className="wrap section-gap">
+        <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between lg:mb-12">
+          <div>
+            <p className="eyebrow text-ink">Blog</p>
+            <h2 className="title mt-2">Latest News</h2>
+          </div>
+          <Button href="/blog/" bolt={false}>View all articles</Button>
+        </div>
+        <PostGrid posts={posts.slice(0, 3)} headingLevel="h3" />
+      </section>
     </>
   );
 }

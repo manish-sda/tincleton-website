@@ -22,7 +22,7 @@ export default function BookOnlinePage() {
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Book Online", path: "/book-online/" }])} />
       <TrustRow items={points} />
       <div className="mt-6">
-        <EnquirySection h1 title="Ready to go solar?" text="Tell us what you need, and we’ll handle the rest. Fast response, expert service, and solutions you can rely on." image="engineer" />
+        <EnquirySection h1 title="Ready to go *solar?*" text="Tell us what you need, and we’ll handle the rest. Fast response, expert service, and solutions you can rely on." image="engineer" />
       </div>
     </>
   );

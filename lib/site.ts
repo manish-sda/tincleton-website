@@ -26,6 +26,9 @@ export const site = {
 export const isLive = process.env.NEXT_PUBLIC_SITE_LIVE === "true";
 
 export type NavChild = { label: string; href: string; text?: string; image?: ImageKey };
+/** The Shopify shop for plug-in solar. */
+export const shopUrl = "https://pluginsolar.tincleton.co.uk/";
+
 type NavLink = { label: string; href: string; mega?: boolean; children: NavChild[] };
 
 export const nav: NavLink[] = [
@@ -34,6 +37,7 @@ export const nav: NavLink[] = [
     href: "/services/",
     mega: true,
     children: [
+      { label: "Plug-in Solar", href: shopUrl, text: "Buy online from our shop", image: "svcPlugIn" },
       { label: "Solar Installation", href: "/services/solar-installation/", text: "New systems for homes and businesses", image: "svcInstallation" },
       { label: "Solar System Repair", href: "/services/solar-system-repair/", text: "Fault finding, wiring and inverters", image: "svcRepair" },
       { label: "Solar System Maintenance", href: "/services/solar-system-maintenance/", text: "Cleaning, servicing and checks", image: "svcMaintenance" },

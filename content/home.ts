@@ -1,4 +1,5 @@
 import type { ImageKey } from "@/lib/images";
+import { shopUrl } from "@/lib/site";
 import type { Faq, Step } from "./types";
 
 export const trustPoints = [
@@ -8,7 +9,10 @@ export const trustPoints = [
   { title: "Advanced Equipment", text: "Built for Precision" },
 ];
 
-export const serviceCards: { title: string; href: string; image: ImageKey }[] = [
+export type ServiceCard = { title: string; href: string; image: ImageKey };
+
+export const serviceCards: ServiceCard[] = [
+  { title: "Plug-in Solar", href: shopUrl, image: "svcPlugIn" },
   { title: "Electrical Installations", href: "https://neraelectrics.co.uk", image: "svcElectrical" },
   { title: "Solar System Inspection & Investigation Service", href: "/services/solar-system-inspection-investigation-service/", image: "svcInspection" },
   { title: "Solar Installation", href: "/services/solar-installation/", image: "svcInstallation" },
@@ -18,6 +22,22 @@ export const serviceCards: { title: string; href: string; image: ImageKey }[] = 
   { title: "Electric Vehicle Charging", href: "/services/electric-vehicle-charging/", image: "svcEv" },
   { title: "Battery Installation", href: "/services/battery-installation/", image: "svcBattery" },
 ];
+
+/** Shown under "Explore other services" on each service page, most relevant first. */
+const related: Record<string, string[]> = {
+  "solar-installation": ["Plug-in Solar", "Battery Installation", "Solar System Maintenance"],
+  "solar-system-repair": ["Solar System Inspection & Investigation Service", "Solar System Maintenance", "Solar System Performance & Asset Management"],
+  "solar-system-maintenance": ["Solar System Performance & Asset Management", "Solar System Repair", "Solar System Inspection & Investigation Service"],
+  "solar-system-inspection-investigation-service": ["Solar System Repair", "Solar System Maintenance", "Solar System Performance & Asset Management"],
+  "solar-system-performance-asset-management": ["Solar System Maintenance", "Solar System Inspection & Investigation Service", "Battery Installation"],
+  "battery-installation": ["Solar Installation", "Electric Vehicle Charging", "Plug-in Solar"],
+  "electric-vehicle-charging": ["Solar Installation", "Battery Installation", "Electrical Installations"],
+};
+
+export function relatedServices(slug: string): ServiceCard[] {
+  const picked = (related[slug] ?? []).flatMap((title) => serviceCards.find((c) => c.title === title) ?? []);
+  return picked.length ? picked : serviceCards.filter((c) => c.href !== `/services/${slug}/`).slice(0, 3);
+}
 
 export const steps: Step[] = [
   { title: "Say Hello", text: "Got a requirement? We’re all ears and solutions." },

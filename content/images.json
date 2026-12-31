@@ -37,5 +37,6 @@
   "inverter": { "src": "2026/06/BETTER-SOLUTIONS-EVERY-DAY.jpg", "width": 499, "height": 333, "alt": "Two engineers testing a solar inverter cabinet" },
   "contact": { "src": "2025/11/GettyImages-2148804020-1.jpg", "width": 1260, "height": 1496, "alt": "Electrician in safety glasses working on a distribution board" },
   "postBattery": { "src": "2026/02/solar-home-battery-1024x564-1.jpg", "width": 1024, "height": 564, "alt": "Illustration of a house with rooftop solar panels connected to a home battery" },
-  "postPanels": { "src": "2026/01/2150799745.jpg", "width": 1000, "height": 1000, "alt": "House with a large solar array on its pitched roof" }
+  "postPanels": { "src": "2026/01/2150799745.jpg", "width": 1000, "height": 1000, "alt": "House with a large solar array on its pitched roof" },
+  "svcPlugIn": { "src": "2026/01/2150799745.jpg", "width": 1000, "height": 1000, "alt": "House with solar panels on its roof" }
 }

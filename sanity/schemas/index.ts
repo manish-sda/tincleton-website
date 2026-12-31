@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
+import type { SolidIconName } from "../../components/solid-icons";
 
 const text = (name: string, title: string, rows = 3) => defineField({ name, title, type: "text", rows, validation: (r) => r.required() });
 const string = (name: string, title: string, required = true) =>
@@ -18,6 +19,14 @@ const heading = defineField({ name: "heading", title: "Heading", type: "string",
 const seoTitle = defineField({ name: "seoTitle", title: "Google title", type: "string", validation: (r) => [r.required(), r.max(60).warning("Google usually cuts titles at about 60 characters")], group: "seo" });
 const seoDescription = defineField({ name: "seoDescription", title: "Google description", type: "text", rows: 3, validation: (r) => [r.required(), r.max(160).warning("Google usually cuts descriptions at about 160 characters")], group: "seo" });
 
+const benefitIcons: { title: string; value: SolidIconName }[] = [
+  { title: "Solar panel", value: "solarPanel" }, { title: "Battery", value: "batteryFull" }, { title: "EV charger", value: "charger" }, { title: "Plug", value: "plug" },
+  { title: "Tools", value: "tools" }, { title: "Engineer", value: "userGear" }, { title: "Cleaning", value: "broom" }, { title: "Support", value: "headset" },
+  { title: "Savings", value: "piggy" }, { title: "Pound sign", value: "pound" }, { title: "Growth", value: "trendUp" }, { title: "Chart", value: "chartBars" },
+  { title: "Speed", value: "gauge" }, { title: "Stopwatch", value: "stopwatch" }, { title: "Calendar", value: "calendar" }, { title: "Checklist", value: "clipboard" },
+  { title: "Protection", value: "shield" }, { title: "Weather", value: "weather" }, { title: "Technology", value: "chip" }, { title: "Phone app", value: "phoneApp" }, { title: "Leaf", value: "leaf" },
+];
+
 const service = defineType({
   name: "service",
   title: "Service page",
@@ -31,7 +40,10 @@ const service = defineType({
     { ...string("eyebrow", "Small text above heading"), group: "content" },
     { ...text("lead", "Opening line", 2), group: "content" },
     { ...text("intro", "Introduction", 5), group: "content" },
-    { ...items("benefits", "Benefits (4)"), group: "content" },
+    defineField({
+      name: "benefits", title: "Benefits (4)", type: "array", group: "content", validation: (r) => r.required().length(4),
+      of: [defineArrayMember({ type: "object", fields: [string("title", "Title"), text("text", "Text", 2), defineField({ name: "icon", title: "Icon", type: "string", options: { list: benefitIcons } })] })],
+    }),
     defineField({
       name: "pitch", title: "Highlight section", type: "object", group: "content", validation: (r) => r.required(),
       fields: [heading, string("subheading", "Second line", false), text("text", "Text"), string("badgeTitle", "Award title", false), string("badgeText", "Award detail", false)],

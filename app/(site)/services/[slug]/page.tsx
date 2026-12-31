@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Leaf, PoundSterling, Rocket, Timer, Trophy } from "lucide-react";
-import { Icon as SiteIcon } from "@/components/icons";
+import { Icon } from "@/components/icons";
 import { Highlight } from "@/components/prose";
-import { ClosingCta, CtaRow, PageHero, Steps } from "@/components/sections";
+import { Reveal } from "@/components/reveal";
+import { ClosingCta, CtaRow, PageHero, ServiceGrid, Steps } from "@/components/sections";
+import { SolidIcon } from "@/components/solid-icons";
 import { Button, JsonLd, Picture } from "@/components/ui";
+import { relatedServices } from "@/content/home";
 import { getService, getServiceSlugs } from "@/lib/sanity";
 import { breadcrumbSchema, businessSchema, pageMetadata, serviceSchema } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
 const fallbackPhotos = { hero: "svcInstallation", pitch: "installPetals", standards: "installStandards" } as const;
-const benefitIcons = [PoundSterling, Timer, Rocket, Leaf];
 
 export async function generateStaticParams() {
   return (await getServiceSlugs()).map((slug) => ({ slug }));
@@ -46,20 +48,19 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       <ul className="wrap mt-16 grid gap-5 sm:grid-cols-2 lg:mt-[100px] lg:grid-cols-4 lg:gap-[30px]">
-        {s.benefits.map((b, i) => {
-          const Icon = s.slug === "solar-installation" ? benefitIcons[i % benefitIcons.length] : null;
-          return (
-            <li key={b.title} className="rounded-xl border border-line bg-[#fffefa] px-7 py-9 text-center">
-              {Icon ? <Icon aria-hidden className="mx-auto size-9 text-sun" /> : <SiteIcon name="spark" className="mx-auto size-8 text-sun" />}
-              <h2 className="mt-5 text-[15px] uppercase leading-normal">{b.title}</h2>
-              <p className="mt-4 text-sm leading-[1.6] text-ink">{b.text}</p>
-            </li>
-          );
-        })}
+        {s.benefits.map((b, i) => (
+          <Reveal as="li" key={b.title} order={i} className="rounded-xl border border-line bg-[#fffefa] px-6 py-9 text-center transition-[border-color,box-shadow] hover:border-sun hover:shadow-[0_20px_40px_-20px_rgb(0_0_0/0.2)]">
+            <span className="mx-auto grid size-[68px] place-items-center rounded-full bg-sun/20 text-ink">
+              {b.icon ? <SolidIcon name={b.icon} className="size-7" /> : <Icon name="spark" className="size-7" />}
+            </span>
+            <h2 className="mt-5 text-[15px] uppercase leading-normal">{b.title}</h2>
+            <p className="mt-4 text-sm leading-[1.6] text-ink">{b.text}</p>
+          </Reveal>
+        ))}
       </ul>
 
       <section className="section-gap border-y border-line">
-        <div className="wrap grid items-center gap-8 py-10 lg:grid-cols-[614px_536px] lg:gap-[46px] lg:py-0">
+        <div className="wrap grid items-center gap-8 py-10 lg:grid-cols-[1.14fr_1fr] lg:gap-[46px] xl:pr-[80px] lg:py-0">
           <div className="relative aspect-square w-full"><Picture name={photo.pitch} sizes="(min-width: 1024px) 614px, 100vw" /></div>
           <div>
             <h2 className="title"><Highlight text={s.pitch.heading} /></h2>
@@ -68,7 +69,7 @@ export default async function ServicePage({ params }: Props) {
             <hr className="my-9 border-line" />
             {s.pitch.badgeTitle && (
               <div className="mb-7 flex items-center gap-4">
-                <Trophy aria-hidden strokeWidth={1.5} className="size-9 text-sun" />
+                <SolidIcon name="trophy" className="size-8 text-sun" />
                 <div><p className="font-heading text-[15px] font-semibold text-ink">{s.pitch.badgeTitle}</p><p className="eyebrow">{s.pitch.badgeText}</p></div>
               </div>
             )}
@@ -77,7 +78,7 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="wrap section-gap grid gap-5 lg:grid-cols-[418px_1fr] lg:gap-[30px]">
+      <section className="wrap section-gap grid gap-5 lg:grid-cols-[minmax(320px,418px)_1fr] lg:gap-[30px]">
         <div className="notch flex flex-col items-start bg-sun p-7 pr-16 text-white lg:min-h-[570px] lg:p-10">
           <p className="eyebrow">{s.standards.eyebrow}</p>
           <h2 className="title mt-3 text-white">{s.standards.title}</h2>
@@ -88,6 +89,21 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       <Steps eyebrow="What to Expect" title="How it works" steps={s.steps} />
+
+      <section className="section-gap mx-5 rounded-xl bg-ink px-5 py-10 lg:mx-2.5 lg:px-[70px] lg:py-[80px]">
+        <div className="mx-auto max-w-[1280px]">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="eyebrow text-sand">Related services</p>
+              <h2 className="title mt-2 text-white">Explore other services</h2>
+            </div>
+            <Link href="/services/" className="group inline-flex items-center gap-3 self-start py-2 font-heading text-sm font-semibold text-white transition-colors hover:text-sun sm:self-auto">
+              View all services <Icon name="arrowUpRight" className="size-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </Link>
+          </div>
+          <ServiceGrid items={relatedServices(s.slug)} />
+        </div>
+      </section>
 
       <ClosingCta heading={<Highlight text={s.closing.heading} />} text={s.closing.text} href="/contact/" label="Start Your Project" />
     </>

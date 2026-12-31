@@ -32,12 +32,12 @@ export function Footer() {
             {links.map(([label, href]) => <li key={href}><Link href={href} className="inline-block py-2 transition-colors hover:text-sun">{label}</Link></li>)}
           </ul>
         </nav>
-        <ul className="mt-6 grid gap-5 text-left text-ink lg:grid-cols-3 lg:gap-[30px]">
+        <ul className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-5 text-left text-ink lg:grid-cols-3 lg:gap-[30px]">
           {cards.map((c) => (
             <li key={c.label}>
-              <SmartLink href={c.href} className="flex h-full items-center gap-5 rounded-xl bg-sun px-8 py-5 font-heading font-semibold transition-colors duration-500 hover:bg-white">
+              <SmartLink href={c.href} className="flex h-full items-center gap-4 rounded-xl bg-sun px-5 py-5 sm:gap-5 sm:px-8 font-heading font-semibold transition-colors duration-500 hover:bg-white">
                 <Icon name={c.icon} className="size-[30px]" />
-                <span className="min-w-0"><span className="block text-[13px]">{c.label}</span><span className="block text-[17px] lg:text-xl">{c.value}</span></span>
+                <span className="min-w-0"><span className="block text-[13px]">{c.label}</span><span className="block text-[15px] [overflow-wrap:anywhere] min-[360px]:text-[17px] xl:text-xl">{c.value}</span></span>
               </SmartLink>
             </li>
           ))}

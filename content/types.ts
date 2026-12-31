@@ -1,3 +1,4 @@
+import type { SolidIconName } from "@/components/solid-icons";
 import type { ImageKey } from "@/lib/images";
 
 export type Step = { title: string; text: string };
@@ -13,7 +14,7 @@ export type Service = {
   eyebrow: string;
   lead: string;
   intro?: string;
-  benefits: Step[];
+  benefits: (Step & { icon?: SolidIconName })[];
   pitch: { heading: string; subheading?: string; text: string; badgeTitle?: string; badgeText?: string };
   standards: { eyebrow: string; title: string; text: string };
   steps: Step[];
